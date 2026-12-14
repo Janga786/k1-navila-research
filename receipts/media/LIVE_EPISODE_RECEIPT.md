@@ -19,16 +19,18 @@ Two live natural-language episodes were run in the May 2026 session. One is capt
 turn 90 degrees". The second episode was not recorded. Both used Booster's built-in walker
 through the relay, with zero teleoperation. The trained RL policy has never worked outside simulation.
 
-## `relay_live_volleyball_2026-05.mp4` (screen recording, 17.5 s)
+## `relay_live_volleyball_2026-05.mp4` (screen recording; 7.0 s published)
 
-A screen capture of the **"NaVILA Laptop Relay"** window during the episode:
+A screen capture of the **"NaVILA Laptop Relay"** window during the episode. The original
+recording is 17.5 s. The published clip is a 7.0 s cut of it (inferences 26 to 46); the rest
+has people in the lab in view and is not published. What the published clip shows:
 
 - Mode banner: `[LIVE] walk to the volley ball and turn 90 degrees` (step 1/1).
-- NaVILA's action text is shown per inference (e.g. "The next action is move forward 75 cm.",
-  "…turn left 45 degree.", "…move forward 25 cm.").
+- NaVILA's action text is shown per inference (e.g. "The next action is move forward 25 cm.",
+  "…turn right 45 degree.").
 - The command line shows the **VLM as the command source**: `out: vx=+0.15 vy=+0.00
-  vyaw=+0.00 [VLM]`, with live telemetry (`vlm: inf#15 … inf#46`, ~352–353 ms per inference,
-  `buf=8`, `link_age≈0.2–0.4 s`) and the emergency-stop hint.
+  vyaw=+0.00 [VLM]`, with live telemetry (`vlm: inf#26 … inf#46`, 352–355 ms per inference,
+  `buf=8`, `link_age`) and the emergency-stop hint.
 - The video pane is the robot's own head camera, moving through the lab as the commands
   stream — the loop camera → VLM → velocity command → motion is visible in one frame.
 
