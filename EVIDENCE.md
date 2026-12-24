@@ -13,6 +13,11 @@
 > dated third-person clip are hosted with the portfolio (not in git), with a receipt note at
 > `receipts/media/LIVE_EPISODE_RECEIPT.md` (2026-10-30).
 >
+> **Addendum 2026-12-24.** Claims 7 and 19 say the raw records of the early runs were not kept. They
+> exist on the desktop and are not published, so those numbers still cannot be recomputed from this
+> repo. For claim 7 there are 1,059 records, 8 of them successes. On the episodes that the two runs of claim 19 share, the mean distance rose but the median
+> fell: a few long walks carry the 1.95 m. The script of claim 8 now reads the committed records.
+>
 > Repositories named below other than this one and `k1-vlm-navigation` (`booster_train`,
 > `booster_deploy`, `k1-research-workspace`, `NaVILA-Complete-Archive`) are private and cannot be
 > opened by visitors. The benchmark code and training configs used for the reported runs are copied into this repo
@@ -103,7 +108,7 @@ Generated tables/scripts live in `receipts/`. Paths are relative to
 - Like claim 4: the fix predates the repo — no dedicated commit; the audit
   (`NAVILA_AUDIT_2026-06-10.md`, bug 3) is the documented diagnosis.
 
-### 7. v1 baseline SR 0.76% — ⛔ RAW DATA NOT ON DISK
+### 7. v1 baseline SR 0.76% — ⛔ RAW DATA NOT ON DISK (corrected in the addendum of 2026-12-24)
 - The number appears in `FINAL_RESULTS_full1077.md:20` ("K1 — prior stack (reference)
   v3 model_16000 … SR 0.76") and `BENCHMARK_32GB_CHECKLIST.md` (with OS ~10%, full 1077).
 - **No eval_results directory for the old stack exists on this machine**
@@ -227,7 +232,7 @@ source it explicitly or cut it.
 
 These entries state facts whose raw notes are kept in the private project archive (not
 published here). The raw run directories behind them were not retained, so the numbers
-are as recorded at the time, not regenerable.
+are as recorded at the time, not regenerable. (Corrected in the addendum of 2026-12-24.)
 
 ### 19. Tilt-limit termination and image-buffer warm-up fix (2026-05-16)
 - Early stack (an early legged-loco policy, v2 iteration 9000), partial benchmark runs on 2026-05-16.
