@@ -16,8 +16,8 @@ workstation:
 | `isaaclab_fork/` | `~/Projects/k1_research/IsaacLab/` (only the one modified file) | — |
 | `training_config_model_14498/` | `~/robots/k1/workspace/booster_train/logs/rsl_rl/k1_navila/<run>/` | `$CKPT` provenance |
 
-`checkpoints/model_14498.pt` is not committed (weights are gitignored). Its SHA-256 is in
-`receipts/provenance/checkpoint_sha256.txt`.
+`checkpoints/model_14498.pt` is committed (7 MB), although the ignore rules skip new weight files. Its
+SHA-256 matches `receipts/provenance/checkpoint_sha256.txt`.
 
 ## How `arms_runner.sh` uses each file
 
