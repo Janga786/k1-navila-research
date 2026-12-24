@@ -216,3 +216,71 @@ written in August.
   NaVILA-Complete-Archive (`12_airc2027_materials/`), and the frame measures used in the reanalysis are in
   `paper_evidence/airc2027_reanalysis/data/`.
 - **G13, addressed in the reanalysis** (`paper_evidence/airc2027_reanalysis/`), which uses `h078` as a third rerun (D3) of the default configuration.
+
+---
+
+## UPDATE 2026-12-24: limits of the harness and of the H1 comparison
+
+These points were missing or wrong above. The harness is kept exactly as it ran, so none of this
+is fixed in the code.
+
+- **The H1 comparison is not like for like.** The full benchmark scored 18.3%. The published figure
+  for the Unitree H1 with a blind walking policy is 24.4%. The two robots do not have the same rule for a
+  fall. The public H1 setup ends an episode when the torso touches something or tilts past 0.8 rad
+  ([config at `e9d2db1`](https://github.com/yang-zj1026/NaVILA-Bench/blob/e9d2db1/isaaclab_exts/omni.isaac.vlnce/omni/isaac/vlnce/config/h1/h1_matterport_vision_cfg.py#L232-L247)).
+  The K1 setup has no contact rule and allows 1.3 rad
+  ([K1 config](../paper_evidence/airc2027_code/navila_bench/isaaclab_exts/omni.isaac.vlnce/omni/isaac/vlnce/config/k1/k1_matterport_vision_cfg.py#L290-L308)). So the K1 was scored
+  under the looser rule and still scored lower. The weights differ too. My runs used 8-bit weights, so that
+  the model fit on one 24 GB card with the simulator. The public model server loads 16-bit weights
+  ([server at `e9d2db1`](https://github.com/yang-zj1026/NaVILA-Bench/blob/e9d2db1/scripts/vlm_server.py#L52-L73)).
+  On 424 saved requests the two gave the same move 394 times, 92.9%
+  ([table](../docs/REPLAY_ARBITER_2026-06-11.md)). What that does to the success rate was not measured.
+  I assume the published 24.4% used the public setup and server. I have not confirmed it.
+- **The episode loop uses the simulator's exact pose.** It decides that a move is finished from the
+  robot's true position and heading
+  ([code](../paper_evidence/airc2027_code/navila_bench/scripts/navila_eval_v3.py#L310-L318)). A real robot only has an estimate.
+- **Simulated time stands still while the model answers.** The request blocks the simulation loop
+  ([code](../paper_evidence/airc2027_code/navila_bench/scripts/navila_eval_v3.py#L565-L574)), so the simulated robot never moves
+  on an old answer. A slow answer only uses up the 900 s wall-clock limit. A real robot keeps moving or
+  has to wait.
+- **A restart only checks that a record file exists**
+  ([code](../paper_evidence/airc2027_code/workspace/scripts/run_powered_benchmark.sh#L86)). The evaluator writes the record
+  straight to its final name. A kill halfway through that write would leave a broken file. The restart
+  would skip it, and the aggregator would count it as a failure and still report 0 missing. This did not
+  happen here: all 3,477 records parse.
+- **A dead model server would not stop a run.** The runner checks the server only when a setup starts
+  ([code](../paper_evidence/airc2027_code/workspace/scripts/run_powered_benchmark.sh#L44-L61)). If the server died in between,
+  every later episode of that setup would be recorded as a failure (`vlm_error`) and skipped on
+  restart. The sweep has no such record.
+- **A picture the model server cannot read becomes a black one.** The server prints one line to its log,
+  puts a black picture in its place, and answers
+  ([code](../paper_evidence/airc2027_code/navila_bench/scripts/vlm_server_bridge.py#L128-L136)). The episode is then scored
+  as normal, and its record does not show it. The public server does the same. The evaluator sends PNG
+  files it has just made, so a broken one is unlikely. The server logs of the later replay and rendering
+  tests are here, and none of their 1,712 model calls has that line. The server log of the sweep and the
+  full benchmark was in `/tmp` and is gone, so for those 3,477 episodes it cannot be checked.
+- **A turn of more than about 183 degrees can never be reached.** The evaluator measures a turn as the
+  difference between two headings, which is at most 180 degrees. A larger turn would run until its deadline
+  or the stall check ends it
+  ([code](../paper_evidence/airc2027_code/navila_bench/scripts/navila_eval_v3.py#L367-L401)). The largest turn in the committed
+  logs is 45 degrees.
+- **A stopped sweep stays stopped, and nobody is told.** The sweep ran in a tmux session. None of the scripts
+  starts it again or reports that it has stopped. It stopped on 28 July, at the start of the power cut.
+  One record of that morning has a known time: the 223rd of the second setup, at 07:58
+  ([list](../paper_evidence/airc2027_reanalysis/data/relabelled_wall_timeouts.csv)). Ten more followed, which at
+  about 10 minutes each puts the stop near 10:00. The next line in the
+  [log](../SWEEP_STATUS.md) is the restart on 4 August at 15:32. So about 7 of the 24 days were idle. The
+  log does not say who or what restarted it, and no script in this repo does that.
+- **The time estimate in the run log is off.** Line 81 of the runner, `t0=$(SECONDS)`, calls a command
+  that does not exist, so the estimate counts from the start of the script. No record is affected.
+- **G2 has the two writers the wrong way round.** It says the runner's stub delivered the guaranteed
+  records. In the sweep the evaluator's own handler wrote 142 of the 151 records labelled
+  `wall_timeout`. The stub wrote 9, the ones with `ended_at_step` = -1.
+- **Falls have the wrong final distance.** 193 records end in `sim_done`, a tilt past the limit. The simulator
+  had already put the robot back at its start when the distance was read. All 193 are failures either
+  way, but NE includes those distances. The true ones were not recorded.
+- **The camera-height result has a weak spot.** The rendering defect above drew parts of the robot at its
+  start position. At the 1.10 m setting they covered at least a tenth of the camera picture at the first
+  query in 133 of the 196 episodes that left a video. At 0.95 m it was 41 of 194
+  (`gray_start` in [`corrections_and_gray.json`](../paper_evidence/airc2027_reanalysis/tables/corrections_and_gray.json)).
+  The effect on the scores was not measured.
