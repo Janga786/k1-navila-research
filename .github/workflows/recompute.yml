@@ -1,0 +1,56 @@
+name: recompute
+
+# Recomputes the numbers in the README from the committed records.
+# Compares values, not files: the last digits of some intervals depend on the CPU.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recompute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - name: All 3,477 records parse
+        run: |
+          python - <<'EOF'
+          import glob, json
+          files = glob.glob("receipts/baseline_full_14498/*.json") + glob.glob("receipts/sweep_measurements/*/*.json")
+          for f in files:
+              json.load(open(f))
+          print(len(files), "records parse")
+          assert len(files) == 3477
+          EOF
+
+      - name: Full benchmark, 1,077 episodes
+        run: |
+          python aggregate_k1_vision_results.py --measurements-dir receipts/baseline_full_14498 --total-episodes 1077 > full.txt
+          cat full.txt
+          grep -F "success_over_total = 18.3%" full.txt
+          python receipts/recompute_final_metrics.py | grep -F "(197/1077)"
+
+      - name: Sweep, 2,400 episodes
+        run: |
+          python receipts/analysis/analyze_sweep.py > sweep.txt
+          grep -F "| stretchA | 300 | 15.0 |" sweep.txt
+          grep -F "| stretchB | 300 | 16.0 |" sweep.txt
+          grep -F "| 1077 | 18.3 | [16.1, 20.7] |" sweep.txt
+          # The README says no difference in success is significant.
+          if grep -E '\| SR \|.*\*\*yes\*\*' sweep.txt; then exit 1; fi
+
+      - name: Agreement between two identical runs
+        run: |
+          python receipts/analysis/analyze_robustness.py > robustness.txt
+          grep -F "33/300 = **11.0% discordant**" robustness.txt
