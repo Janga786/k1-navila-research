@@ -50,7 +50,7 @@ episodes each) and `h060_200` … `h150_200` (camera heights 0.60–1.50 m, 200 
 
 | path | contents |
 |---|---|
-| `PRE_REGISTRATION.md` | The plan, fixed in advance, plus the determinism verdict, the driver confound, and **Amendments 1 and 2** (the McNemar → unpaired switch, and the adjudication of the reproducibility gate). |
+| `PRE_REGISTRATION.md` | The plan, fixed in advance, plus the determinism verdict, the driver confound, and **Amendments 1 and 2** (the McNemar → unpaired switch, and the adjudication of the reproducibility gate). Both amendments were added on 22 August, after the sweep had finished. |
 | `KNOWN_GAPS.md` | The adversarial gap register. Read this before writing anything. |
 | `provenance/ENVIRONMENT.md` | Host, GPU, both driver versions, Python/torch/CUDA, IsaacLab commit, and the PhysX buffer modification with its open question. |
 | `provenance/pip_freeze_vlnce-isaac.txt` | Full package list (395 packages). |

@@ -271,6 +271,13 @@ is fixed in the code.
   about 10 minutes each puts the stop near 10:00. The next line in the
   [log](../SWEEP_STATUS.md) is the restart on 4 August at 15:32. So about 7 of the 24 days were idle. The
   log does not say who or what restarted it, and no script in this repo does that.
+- **The change of the main test entered the plan after the sweep.** The plan of 23 July names McNemar's paired
+  test. The change to an unpaired test is dated 27 July and is in the status note of that day (R3 above).
+  The amendment itself was added to the plan on 22 August, after the last episode ([dated note](PRE_REGISTRATION.md#amendment-1-2026-07-27--primary-test-changed-mcnemar---unpaired-two-proportion)).
+  The July note also lists the success rate of the first setup, so `analysis/ANALYSIS.md` is wrong to say
+  that no data had been inspected. With McNemar's test nothing is significant either: eight comparisons,
+  lowest p 0.08 (`planned_mcnemar` in
+  [`audit_v3.json`](../paper_evidence/airc2027_reanalysis/tables/audit_v3.json)).
 - **The time estimate in the run log is off.** Line 81 of the runner, `t0=$(SECONDS)`, calls a command
   that does not exist, so the estimate counts from the start of the script. No record is affected.
 - **G2 has the two writers the wrong way round.** It says the runner's stub delivered the guaranteed
