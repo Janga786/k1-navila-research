@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Recompute the headline K1 benchmark numbers from per-episode measurement JSONs.
 
-Primary data: NaVILA-Bench/eval_results/k1_matterport_vision_loco_full_14498/measurements/
-(1,077 files, one per episode; keys incl. distance_to_goal, success, oracle_success, spl,
-path_length, oracle_navigation_error).
+Primary data: receipts/baseline_full_14498/ (1,077 files, one per episode; keys incl.
+distance_to_goal, success, oracle_success, spl, path_length, oracle_navigation_error).
 
 Regenerate:  python3 receipts/recompute_final_metrics.py
 Expected:    SR 18.29 / OS 30.27 / NE 7.59 / SPL 10.93  (n=1077, 0 missing)
@@ -12,9 +11,7 @@ and SPL-among-successes used in the paper-evidence chain.
 """
 import json, glob, os, sys
 
-MDIR = os.path.expanduser(
-    "~/Projects/k1_research/NaVILA-Bench/eval_results/"
-    "k1_matterport_vision_loco_full_14498/measurements")
+MDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "baseline_full_14498")
 TOTAL = 1077
 
 files = sorted(glob.glob(os.path.join(MDIR, "*.json")))
