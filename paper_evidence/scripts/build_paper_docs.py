@@ -484,6 +484,7 @@ Repo commit: `{commit}`
 
 ```bash
 cd k1-navila-research   # repository root
+pip install -r requirements.txt matplotlib==3.10.9    # Python 3.11 or newer
 python3 paper_evidence/scripts/analysis1_repeatability.py
 python3 paper_evidence/scripts/analysis2_censoring.py
 python3 paper_evidence/scripts/analysis3_scene_uncertainty.py
