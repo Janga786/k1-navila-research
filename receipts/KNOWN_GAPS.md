@@ -291,3 +291,27 @@ is fixed in the code.
   query in 133 of the 196 episodes that left a video. At 0.95 m it was 41 of 194
   (`gray_start` in [`corrections_and_gray.json`](../paper_evidence/airc2027_reanalysis/tables/corrections_and_gray.json)).
   The effect on the scores was not measured.
+
+---
+
+## CORRECTION 2026-12-24: 34 of the 151 timeouts had already finished
+
+I published these counts for the 900 s limit: crop 6 of 300 (2.0%), pad 37 of 300 (12.3%), 151 of 2,400
+in all. They count records labelled `wall_timeout`, and 34 of those episodes had finished.
+
+- **What the code did.** The evaluator writes the final record, then saves the episode's video. Its
+  timeout handler was still active during the save
+  ([code](../paper_evidence/airc2027_code/navila_bench/scripts/navila_eval_v3.py#L701-L711)). When the limit hit then, the
+  handler wrote the record again as `wall_timeout` with success 0.
+- **How it shows.** 32 of the 34 records stop at step 6001, which is the step limit, so the episode was
+  over. For all 34 the video exists, and it is only written after the episode ends
+  ([list](../paper_evidence/airc2027_reanalysis/data/relabelled_wall_timeouts.csv)).
+- **Correct counts.** 117 of 2,400 episodes were cut off (4.9%): crop 3 of 300 (**1.0%**), pad 31 of 300
+  (**10.3%**). `python3 receipts/analysis/count_timeouts.py` prints every setup.
+- **What changes.** The limit still hit pad far more often than crop. No success was lost: 32 episodes
+  had run out of steps without stopping, and the other two ended 3.26 m and 13.30 m from a goal that
+  needs 3.0 m. The success rates stay the same.
+
+`SWEEP_STATUS.md`, `analysis/ANALYSIS.md`, `analysis/ROBUSTNESS.md` and the tables and figures in
+`paper_evidence/` made from the labels keep the old counts. They are records of what was run.
+`paper_evidence/airc2027_reanalysis/` already uses the 117.

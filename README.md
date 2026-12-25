@@ -74,7 +74,9 @@ flowchart TD
 
 ## The 900 s limit
 
-An episode still running after 900 s of wall-clock time was stopped and counted as a failure. Some setups ran into that more often than others.
+An episode still running after 900 s of wall-clock time was stopped and counted as a failure. That hit 31 of 300 episodes with black bars around the picture (10.3%), but 3 of 300 with the picture cropped (1.0%).
+
+I first published 37 and 6. A bug in my timeout handling had marked 34 finished episodes as timeouts ([correction](receipts/KNOWN_GAPS.md#correction-2026-12-24-34-of-the-151-timeouts-had-already-finished)).
 
 ## Bugs fixed along the way
 
@@ -105,9 +107,11 @@ python3 aggregate_k1_vision_results.py \
 python3 receipts/analysis/analyze_sweep.py
 # 33 of 300 episodes that disagree
 python3 receipts/analysis/analyze_robustness.py
+# episodes the time limit cut off
+python3 receipts/analysis/count_timeouts.py
 ```
 
-The two `analyze_` scripts rewrite their reports in `receipts/analysis/`; `git checkout receipts/analysis` puts them back. Expect small differences (last digits, note order, some intervals by up to 0.2 points), because the episode dataset is not here. [CI](.github/workflows/recompute.yml) runs the same commands.
+The two `analyze_` scripts rewrite their reports in `receipts/analysis/`; `git checkout receipts/analysis` puts them back. Those reports, and older ones, still print the first timeout counts (2.0% and 12.3%). Expect small differences (last digits, note order, some intervals by up to 0.2 points), because the episode dataset is not here. [CI](.github/workflows/recompute.yml) runs the same commands.
 
 ## The real robot
 

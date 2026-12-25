@@ -94,8 +94,9 @@ Ten arms, 2,400 episodes, ~400 GPU-hours, 2026-07-24 → 08-17 (first arm starte
    episodes succeed in both runs. This is the sharpest form of the non-determinism finding
    and the reason paired testing was abandoned.
 5. **A compute confound qualifies the transform arms.** Episodes are killed at a fixed 900 s
-   wall-clock and scored as failures. That rate differs sharply by arm (crop 2.0% vs pad
-   12.3%, p ≈ 7e-7) and accounts for roughly half the crop-vs-pad SR gap.
+   wall-clock and scored as failures. That rate differs sharply by arm (crop 1.0% vs pad
+   10.3%, corrected 2026-12-24, see the end of `KNOWN_GAPS.md`) and accounts for part of the
+   crop-vs-pad SR gap.
 
 **What it does not support:** the sim-vs-VLM attribution of nondeterminism (no receipts —
 `KNOWN_GAPS.md` G1) and the peripheral-FOV arrival-recognition mechanism (refuted by the

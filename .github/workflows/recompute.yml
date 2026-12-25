@@ -54,3 +54,11 @@ jobs:
         run: |
           python receipts/analysis/analyze_robustness.py > robustness.txt
           grep -F "33/300 = **11.0% discordant**" robustness.txt
+
+      - name: Episodes the time limit cut off
+        run: |
+          python receipts/analysis/count_timeouts.py > timeouts.txt
+          cat timeouts.txt
+          grep -F "3 (1.0%)" timeouts.txt
+          grep -F "31 (10.3%)" timeouts.txt
+          grep -F "117 (4.9%)" timeouts.txt
