@@ -4,12 +4,12 @@
 
 | What | Result |
 |---|---|
-| Success, full benchmark | 18.3% of 1,077 episodes<br>(95% interval 16.1 to 20.7) |
+| Success, full benchmark | 18.3% of 1,077 episodes<br>(95% interval 16.1 to 20.7, if episodes were independent) |
 | Camera settings compared | No significant difference |
 | Same setup, run twice | 33 of 300 episodes disagree |
 | Replay of eight other episodes | 960&nbsp;of&nbsp;960 same reply<br>0&nbsp;of&nbsp;912 same image |
 
-Success means stopping within 3 m of the goal. The benchmark is VLN-CE-Isaac (R2R val-unseen). NaVILA ran with 8-bit weights, on one RTX 3090 shared with the simulator. Everything is simulation unless it says otherwise.
+Success means stopping within 3 m of the goal. Weighted by path length (SPL) the score is 10.9%. The episodes share 11 scenes, so the real uncertainty is wider than that interval ([why](receipts/analysis/ROBUSTNESS.md)). The benchmark is VLN-CE-Isaac (R2R val-unseen). NaVILA ran with 8-bit weights, on one RTX 3090 shared with the simulator. Everything is simulation unless it says otherwise.
 
 ## Changing the camera made no measurable difference
 
@@ -37,7 +37,7 @@ NaVILA only names a move, such as "turn left 30 degree". A small network turns t
 - **Input:** 235 numbers: commanded speed, gait phase, body and joint motion, and last action, over five time steps. No camera.
 - **Output:** targets for 12 leg joints, 50 times a second.
 - **Reward:** [19 terms](receipts/reward_tables.md), from following the commanded speed to a penalty for a fall.
-- **Test:** on a flat floor in the benchmark's simulator it walks at 0.453 m/s when told 0.5, and turns at 0.529 (left) and 0.507 rad/s (right) when told 0.524. It did not fall in five tests of 12 to 30 s ([walking check](paper_evidence/airc2027_post_sweep/walking_check/RESULTS.md)).
+- **Test:** on a flat floor in the benchmark's simulator it walks at 0.453 m/s when told 0.5, and turns at 0.529 (left) and 0.507 rad/s (right) when told 0.524. A 0.75 m move covers only 0.61 m. It did not fall in five tests of 12 to 30 s ([walking check](paper_evidence/airc2027_post_sweep/walking_check/RESULTS.md)).
 
 An earlier version's feet hit each other. Fine-tuning with one more reward term, for the distance between the feet, stopped that in a second simulator, MuJoCo ([notes](checkpoints/README.md); the log is not here). The [ledger](receipts/run_ledger.md) lists about 22 training runs, rejected ones included.
 
@@ -116,7 +116,7 @@ In May 2026 NaVILA steered a real K1 through two short episodes over a laptop re
 ## Limits
 
 - The episode loop uses the simulator's exact robot position, and simulated time stands still while the model answers. Both are easier than a real robot.
-- A rendering defect drew parts of the robot at its start position, in view of the camera. At a camera height of 1.10 m they covered at least a tenth of the picture at the first request in 133 of the 196 episodes with a video, and at 0.95 m in 41 of 194. The effect on the scores was not measured ([diagnosis](paper_evidence/airc2027_post_sweep/rendering_diagnosis/DIAGNOSIS.md)).
+- A rendering defect drew parts of the robot at its start position, in view of the camera. At a camera height of 1.10 m they covered at least a tenth of the picture at the first request in 133 of the 196 episodes with a video, and at 0.95 m in 41 of 194. The effect on the scores was not measured ([counts](paper_evidence/airc2027_reanalysis/tables/corrections_and_gray.json), [diagnosis](paper_evidence/airc2027_post_sweep/rendering_diagnosis/DIAGNOSIS.md)).
 - One robot, one model, one benchmark split.
 
 The code here is the code that ran, bugs included. More: [known gaps](receipts/KNOWN_GAPS.md), [the source of each claim](EVIDENCE.md), [index of the records](receipts/README.md). Folder names are historical labels.
