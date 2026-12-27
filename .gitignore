@@ -60,6 +60,7 @@ id_ed25519
 
 # --- Python / tooling cruft ---
 __pycache__/
+.venv/
 *.py[cod]
 *.egg-info/
 .eggs/

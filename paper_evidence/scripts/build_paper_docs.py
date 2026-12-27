@@ -454,7 +454,7 @@ def main():
     R = f"""# Reanalysis package
 
 > [!NOTE]
-> No paper is planned. Folder names containing `airc2027` are historical labels. Figure,
+> Folder names containing `airc2027` are historical labels. Figure,
 > table and section numbers mentioned in these files refer to an unpublished internal write-up
 > of this analysis.
 
@@ -484,6 +484,7 @@ Repo commit: `{commit}`
 
 ```bash
 cd k1-navila-research   # repository root
+pip install -r requirements.txt matplotlib==3.10.9    # Python 3.11 or newer
 python3 paper_evidence/scripts/analysis1_repeatability.py
 python3 paper_evidence/scripts/analysis2_censoring.py
 python3 paper_evidence/scripts/analysis3_scene_uncertainty.py

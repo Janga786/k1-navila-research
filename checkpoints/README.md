@@ -11,6 +11,9 @@ Benchmark usage on the 32 GB box:
   bash scripts/bench_diag.sh 0 10 smoke_11999 $(pwd)/checkpoints/model_11999.pt \
     "--closed_loop --clean_render --bright --max_episode_s 120 --vlm_transform stretch"
 
+`scripts/bench_diag.sh` is not in this repository. The script that ran the benchmark is
+`paper_evidence/airc2027_code/workspace/scripts/run_powered_benchmark.sh`.
+
 - `model_14498.pt` (+ `_jit.pt` / `.onnx`) — feet_distance fine-tune of model_11999
   (run 2026-06-10_14-30-20, iters 11999->14498). FIXES FOOT-TO-FOOT CLIPPING:
   MuJoCo probe 0 contacts in all phases (was 15.8% of steps at vx=0.5), stand

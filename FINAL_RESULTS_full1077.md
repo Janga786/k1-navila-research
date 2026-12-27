@@ -50,7 +50,7 @@ the K1 policy. The camera feeds only the NaVILA VLM.
 
 K1 SR 95% Wilson interval: **16.1–20.7%** (197/1077; `receipts/analysis/ANALYSIS.md`); OS 27.6–33.1%.
 
-\* Recorded value; the raw run directory was not retained (`EVIDENCE.md` claim 7) — treat as
+\* Recorded value; the raw records are not published (`EVIDENCE.md`, addendum of 2026-12-24) — treat as
 "under 1%". The first complete pipeline scored under 1%; the final stack scores 18.3%. NE is
 essentially tied with the published blind-H1 (7.59 vs 7.67); OS/SR/SPL sit a notch below it —
 the viewpoint gap is described (not causally attributed) below.

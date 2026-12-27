@@ -113,8 +113,9 @@ Multi-step plans chain with `|`:
 - **Server-link watchdog (relay-side, 1.5 s):** if the VLM server stops answering,
   the command is zeroed within `--watchdog-seconds` (the actuator-level watchdog
   alone could not fire while the relay loop lives — fixed 2026-07-02).
-- **Camera watchdog (3 s):** if no fresh frame arrives (`--camera-stale-seconds`),
-  the command is zeroed — the VLM never navigates a frozen world.
+- **Camera watchdog (3 s):** if no picture arrives for `--camera-stale-seconds`, the
+  command is zeroed. A camera that keeps sending one old picture is not noticed, so watch
+  the picture and keep a hand on `q`.
 - **Stall-abort (needs `--pose odom`):** commanded motion with < 0.25 m and < 30°
   net progress over 10 s ends the sub-step instead of grinding against furniture
   (was: pushed a wall for up to 25 s). Without odometry this backstop is OFF —
@@ -138,8 +139,8 @@ Give each instruction 30–60 s; ~1 decision/sec; some milling is normal.
 
 | symptom | cause / fix |
 |---|---|
-| `/frame.jpg` 503 forever | `booster-video-stream` service down → restart it on the robot (see §0; NO StartVisionService, NO reboot) |
-| bridge `frames: 0` | wrong topic → must be `/booster_video_stream` |
+| `/frame.jpg` 503 forever | HTTP bridge or camera service down → run `camera_up.sh` (see §0) |
+| bridge `frames: 0` | wrong topic → must be `/boostercamera/head/raw/rgb` (see §0) |
 | VLM buffer frozen / robot ignores scene | URL must end `/frame.jpg`, never `/stream`; also check the new stale-frame guard messages in the relay log |
 | relay can't reach SDK / "whitelist filtered out" | `--net eno1` (interface NAME); wired LAN: this box <lab-machine-ip> ↔ robot <robot-ip> must ping |
 | robot won't enter walking | put it in Prepare via remote first; check battery in LUI |

@@ -1,7 +1,7 @@
 # Evidence index — what the results claim, and where the proof lives
 
 > [!NOTE]
-> No paper is planned. Folder names containing `airc2027` are historical labels. Figure,
+> Folder names containing `airc2027` are historical labels. Figure,
 > table and section numbers mentioned in these files refer to an unpublished internal write-up
 > of this analysis.
 
@@ -50,7 +50,7 @@ episodes each) and `h060_200` … `h150_200` (camera heights 0.60–1.50 m, 200 
 
 | path | contents |
 |---|---|
-| `PRE_REGISTRATION.md` | The plan, fixed in advance, plus the determinism verdict, the driver confound, and **Amendments 1 and 2** (the McNemar → unpaired switch, and the adjudication of the reproducibility gate). |
+| `PRE_REGISTRATION.md` | The plan, fixed in advance, plus the determinism verdict, the driver confound, and **Amendments 1 and 2** (the McNemar → unpaired switch, and the adjudication of the reproducibility gate). Both amendments were added on 22 August, after the sweep had finished. |
 | `KNOWN_GAPS.md` | The adversarial gap register. Read this before writing anything. |
 | `provenance/ENVIRONMENT.md` | Host, GPU, both driver versions, Python/torch/CUDA, IsaacLab commit, and the PhysX buffer modification with its open question. |
 | `provenance/pip_freeze_vlnce-isaac.txt` | Full package list (395 packages). |
@@ -94,8 +94,9 @@ Ten arms, 2,400 episodes, ~400 GPU-hours, 2026-07-24 → 08-17 (first arm starte
    episodes succeed in both runs. This is the sharpest form of the non-determinism finding
    and the reason paired testing was abandoned.
 5. **A compute confound qualifies the transform arms.** Episodes are killed at a fixed 900 s
-   wall-clock and scored as failures. That rate differs sharply by arm (crop 2.0% vs pad
-   12.3%, p ≈ 7e-7) and accounts for roughly half the crop-vs-pad SR gap.
+   wall-clock and scored as failures. That rate differs sharply by arm (crop 1.0% vs pad
+   10.3%, corrected 2026-12-24, see the end of `KNOWN_GAPS.md`) and accounts for part of the
+   crop-vs-pad SR gap.
 
 **What it does not support:** the sim-vs-VLM attribution of nondeterminism (no receipts —
 `KNOWN_GAPS.md` G1) and the peripheral-FOV arrival-recognition mechanism (refuted by the
