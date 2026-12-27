@@ -117,6 +117,8 @@ The two `analyze_` scripts rewrite their reports in `receipts/analysis/`; `git c
 
 In May 2026 NaVILA steered a real K1 through two short episodes over a laptop relay, with no teleoperation. The robot's built-in walker did the walking, not my policy, and the episodes were not scored. One is on video: [relay screen](https://janga786.github.io/media/k1-relay-live.mp4), [from the side](https://janga786.github.io/media/k1-walk-to-volleyball.mp4), [what they show](receipts/media/LIVE_EPISODE_RECEIPT.md).
 
+![The K1, on a tether, walks through a lab toward a volleyball](docs/media/k1_walk.gif)
+
 ## Limits
 
 - The episode loop uses the simulator's exact robot position, and simulated time stands still while the model answers. Both are easier than a real robot.
