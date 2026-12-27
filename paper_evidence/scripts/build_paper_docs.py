@@ -454,7 +454,7 @@ def main():
     R = f"""# Reanalysis package
 
 > [!NOTE]
-> No paper is planned. Folder names containing `airc2027` are historical labels. Figure,
+> Folder names containing `airc2027` are historical labels. Figure,
 > table and section numbers mentioned in these files refer to an unpublished internal write-up
 > of this analysis.
 
